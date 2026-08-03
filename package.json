@@ -1,6 +1,6 @@
-﻿{
+{
     "name":  "@oasisomniverse/angular",
-    "version":  "1.1.0",
+    "version":  "1.2.0",
     "description":  "OASIS Omniverse Angular 17 standalone UI components",
     "keywords":  [
                      "oasis",
@@ -9,7 +9,7 @@
                      "components",
                      "standalone"
                  ],
-    "author":  "NextGenSoftware",
+    "author":  "NextGen Software Ltd",
     "license":  "MIT",
     "repository":  {
                        "type":  "git",
