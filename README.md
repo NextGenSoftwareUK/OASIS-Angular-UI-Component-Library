@@ -294,3 +294,21 @@ See the full component matrix at **[oportal.oasisomniverse.one](https://oportal.
 - [OASIS API Docs](https://oasis-web4.gitbook.io/oasis-web4-docs/)
 - [Developer Portal](https://oportal.oasisomniverse.one)
 - [OASIS Platform](https://oasisomniverse.one)
+
+## Offline-first messaging
+
+Complete chat for any signed-in avatar (OASIS SSO / HerzID): conversations, groups, delivery and read receipts,
+typing, an offline banner, and a message outbox that sends when the network returns. Powered by
+`@oasisomniverse/web4-api/messaging` (>= 2.1.0).
+
+```ts
+import { OasisMessagingComponent, OasisChatWidgetComponent, OasisMessagingService } from '@oasisomniverse/angular';
+await messaging.connect(oasis);   // OasisMessagingService, once the avatar is signed in
+```
+```html
+<oasis-messaging theme="oasis"></oasis-messaging>
+<oasis-chat-widget position="bottom-right"></oasis-chat-widget>
+```
+
+Theme with CSS variables: `--oasis-chat-bg`, `--oasis-chat-fg`, `--oasis-chat-accent`, `--oasis-chat-muted`,
+`--oasis-chat-bubble-own`, `--oasis-chat-bubble-other`, `--oasis-chat-border` (or `theme="oasis|dark|light"`).

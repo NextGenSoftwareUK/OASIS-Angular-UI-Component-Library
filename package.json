@@ -1,6 +1,6 @@
 {
     "name":  "@oasisomniverse/angular",
-    "version":  "1.2.0",
+    "version":  "1.3.0",
     "description":  "OASIS Omniverse Angular 17 standalone UI components",
     "keywords":  [
                      "oasis",
@@ -26,7 +26,7 @@
     "peerDependencies":  {
                              "@angular/core":  "\u003e=17.0.0",
                              "@angular/common":  "\u003e=17.0.0",
-                             "@oasisomniverse/web4-api":  "\u003e=2.0.0"
+                             "@oasisomniverse/web4-api":  "\u003e=2.1.0"
                          },
     "scripts":  {
 

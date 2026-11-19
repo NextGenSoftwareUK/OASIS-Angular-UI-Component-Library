@@ -143,3 +143,8 @@ export { SearchSeedsComponent }      from './components/seeds/search-seeds.compo
 export { SendInviteComponent }       from './components/seeds/send-invite.component';
 export { ViewOrganizationsComponent } from './components/seeds/view-organizations.component';
 export { ViewSeedsComponent }        from './components/seeds/view-seeds.component';
+
+// ── Offline-first messaging (powered by @oasisomniverse/web4-api/messaging) ───────────────
+export { OasisMessagingComponent }   from './components/oasis-messaging/oasis-messaging.component';
+export { OasisChatWidgetComponent }  from './components/oasis-chat-widget/oasis-chat-widget.component';
+export { OasisMessagingService }     from './services/oasis-messaging.service';
