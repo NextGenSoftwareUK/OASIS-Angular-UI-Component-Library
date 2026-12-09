@@ -20,6 +20,8 @@ export class OasisMessagingComponent implements AfterViewInit, OnChanges, OnDest
   @Input() initialConversationId?: string;
   @Input() allowNewConversations = true;
   @Input() placeholder?: string;
+  /** The Verify screen for comparing safety numbers in encrypted direct chats (needs an encrypting controller). */
+  @Input() showSafetyNumbers = true;
 
   private view: MessagingView | null = null;
   private ready = false;
@@ -34,7 +36,8 @@ export class OasisMessagingComponent implements AfterViewInit, OnChanges, OnDest
     this.view?.destroy();
     this.view = createMessagingView(this.host.nativeElement, this.controller ?? this.messaging.controller, {
       theme: this.theme, resolveName: this.resolveName, initialConversationId: this.initialConversationId,
-      allowNewConversations: this.allowNewConversations, placeholder: this.placeholder
+      allowNewConversations: this.allowNewConversations, placeholder: this.placeholder,
+      showSafetyNumbers: this.showSafetyNumbers
     });
   }
 }

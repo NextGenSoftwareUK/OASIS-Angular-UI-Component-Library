@@ -28,11 +28,12 @@ export class OasisMessagingService implements OnDestroy {
 
   get isConnected(): boolean { return this.ctrl !== null; }
 
-  async connect(client: OASISClientLike, avatarId?: string): Promise<void> {
+  async connect(client: OASISClientLike, avatarId?: string,
+    options: { encryption?: 'off' | 'whenAvailable' | 'required' } = {}): Promise<void> {
     const id = avatarId || client.auth?.getSession?.()?.avatarId;
     if (!id) throw new Error('OasisMessagingService.connect needs a signed-in client or an avatarId.');
     this.disconnect();
-    this.ctrl = messagingFromClient(client, id) as MessagingController & { dispose(): void };
+    this.ctrl = messagingFromClient(client, id, { encryption: options.encryption }) as MessagingController & { dispose(): void };
     this.unsubscribe = this.ctrl.subscribe((s) => this.subject.next(s));
     await this.ctrl.start();
   }
