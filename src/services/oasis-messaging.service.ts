@@ -1,6 +1,7 @@
 import { Injectable, OnDestroy } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { messagingFromClient, type MessagingController, type MessagingState } from '@oasisomniverse/web4-api/messaging';
+import { messagingEncryption, type OASISMessagingEncryption } from './messaging-encryption';
 
 /** Structural view of a signed-in `OASISClient` from `@oasisomniverse/web4-api`. */
 export interface OASISClientLike {
@@ -11,7 +12,8 @@ export interface OASISClientLike {
 
 /**
  * Offline-first messaging for Angular. Call `connect(client)` once the avatar is signed in (OASIS SSO / HerzID);
- * share this service between <oasis-messaging> and <oasis-chat-widget>.
+ * share this service between <oasis-messaging> and <oasis-chat-widget>. End-to-end encryption is 'required' unless
+ * `connect(client, avatarId, { encryption })` asks for 'whenAvailable' or 'off' (local tests only).
  */
 @Injectable({ providedIn: 'root' })
 export class OasisMessagingService implements OnDestroy {
@@ -28,11 +30,12 @@ export class OasisMessagingService implements OnDestroy {
 
   get isConnected(): boolean { return this.ctrl !== null; }
 
-  async connect(client: OASISClientLike, avatarId?: string): Promise<void> {
+  async connect(client: OASISClientLike, avatarId?: string, options: { encryption?: OASISMessagingEncryption } = {}): Promise<void> {
     const id = avatarId || client.auth?.getSession?.()?.avatarId;
     if (!id) throw new Error('OasisMessagingService.connect needs a signed-in client or an avatarId.');
+    const encryption = messagingEncryption(options.encryption);
     this.disconnect();
-    this.ctrl = messagingFromClient(client, id) as MessagingController & { dispose(): void };
+    this.ctrl = messagingFromClient(client, id, { encryption }) as MessagingController & { dispose(): void };
     this.unsubscribe = this.ctrl.subscribe((s) => this.subject.next(s));
     await this.ctrl.start();
   }
