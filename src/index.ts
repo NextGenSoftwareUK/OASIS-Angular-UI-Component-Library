@@ -148,3 +148,4 @@ export { ViewSeedsComponent }        from './components/seeds/view-seeds.compone
 export { OasisMessagingComponent }   from './components/oasis-messaging/oasis-messaging.component';
 export { OasisChatWidgetComponent }  from './components/oasis-chat-widget/oasis-chat-widget.component';
 export { OasisMessagingService }     from './services/oasis-messaging.service';
+export { messagingEncryption, type OASISMessagingEncryption } from './services/messaging-encryption';

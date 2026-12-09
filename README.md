@@ -299,7 +299,7 @@ See the full component matrix at **[oportal.oasisomniverse.one](https://oportal.
 
 Complete chat for any signed-in avatar (OASIS SSO / HerzID): conversations, groups, delivery and read receipts,
 typing, an offline banner, and a message outbox that sends when the network returns. Powered by
-`@oasisomniverse/web4-api/messaging` (>= 2.1.0).
+`@oasisomniverse/web4-api/messaging` (>= 2.2.0).
 
 ```ts
 import { OasisMessagingComponent, OasisChatWidgetComponent, OasisMessagingService } from '@oasisomniverse/angular';
@@ -309,6 +309,23 @@ await messaging.connect(oasis);   // OasisMessagingService, once the avatar is s
 <oasis-messaging theme="oasis"></oasis-messaging>
 <oasis-chat-widget position="bottom-right"></oasis-chat-widget>
 ```
+
+End-to-end encryption is **required by default**: `OasisMessagingService.connect()` creates the engine with
+`encryption: 'required'`, so content is encrypted for every device the recipient has published. A message to someone
+who has not published a device key yet is **not sent**: it stays in the conversation marked failed, with an error.
+Opt out only on purpose:
+
+| `connect(client, avatarId, { encryption })` | Behaviour |
+|---|---|
+| not set, or `'required'` | Never sends plain text (default). |
+| `'whenAvailable'` | Encrypts when every recipient has a device key, otherwise sends plain text. |
+| `'off'` | Plain text. For local tests only. |
+
+```ts
+await messaging.connect(oasis, undefined, { encryption: 'off' });   // local test server only
+```
+An unknown value throws (and leaves any existing connection in place) instead of falling back to a weaker mode.
+`<oasis-messaging [controller]="...">` with your own controller keeps the mode that controller was created with.
 
 Theme with CSS variables: `--oasis-chat-bg`, `--oasis-chat-fg`, `--oasis-chat-accent`, `--oasis-chat-muted`,
 `--oasis-chat-bubble-own`, `--oasis-chat-bubble-other`, `--oasis-chat-border` (or `theme="oasis|dark|light"`).

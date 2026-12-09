@@ -26,11 +26,19 @@
     "peerDependencies":  {
                              "@angular/core":  "\u003e=17.0.0",
                              "@angular/common":  "\u003e=17.0.0",
-                             "@oasisomniverse/web4-api":  "\u003e=2.1.0"
+                             "@oasisomniverse/web4-api":  "\u003e=2.2.0"
                          },
     "scripts":  {
-
+                    "test":  "vitest run"
                 },
+    "devDependencies":  {
+                            "@angular/common":  "22.3.2",
+                            "@angular/compiler":  "22.3.2",
+                            "@angular/core":  "22.3.2",
+                            "@oasisomniverse/web4-api":  "2.2.0",
+                            "rxjs":  "7.8.2",
+                            "vitest":  "5.1.2"
+                        },
     "publishConfig":  {
                           "access":  "public"
                       }
