@@ -297,6 +297,8 @@ See the full component matrix at **[oportal.oasisomniverse.one](https://oportal.
 
 ## Offline-first messaging
 
+Encrypted chats: `await messaging.connect(oasis, undefined, { encryption: 'required' })`. Direct chats in `<oasis-messaging>` then show a **Verify** button that opens the safety-number screen. Turn it off with `[showSafetyNumbers]="false"`. Needs `@oasisomniverse/web4-api` 2.3.0 or later.
+
 Complete chat for any signed-in avatar (OASIS SSO / HerzID): conversations, groups, delivery and read receipts,
 typing, an offline banner, and a message outbox that sends when the network returns. Powered by
 `@oasisomniverse/web4-api/messaging` (>= 2.1.0).
