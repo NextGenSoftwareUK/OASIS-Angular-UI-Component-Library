@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OASISClient } from '@oasisomniverse/web4-api';
@@ -60,16 +60,17 @@ interface AvatarResult { id: string; username: string; firstName: string; lastNa
   `]
 })
 export class SearchAvatarsComponent {
+  /** The WEB4 server to use. The default is our public live server. */
+  @Input() apiUrl = 'https://api.web4.oasisomniverse.one';
   query = '';
   loading = signal(false); error = signal(''); searched = signal(false);
   results = signal<AvatarResult[]>([]);
-  private readonly API = 'https://api.web4.oasisomniverse.one';
 
   async search() {
     if (!this.query.trim()) return;
     this.loading.set(true); this.error.set(''); this.searched.set(false); this.results.set([]);
     try {
-      const oasis = new OASISClient({ baseUrl: this.API });
+      const oasis = new OASISClient({ baseUrl: this.apiUrl });
       const res: any = await (oasis.avatar as any).searchAvatars({ searchQuery: this.query });
       this.results.set(Array.isArray(res?.result) ? res.result : []);
       this.searched.set(true);

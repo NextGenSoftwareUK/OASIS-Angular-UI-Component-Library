@@ -1,5 +1,7 @@
 # @oasisomniverse/angular — OASIS Angular UI Component Library
 
+> **Which server receives your users' passwords:** unless you say otherwise, these components use our public live server, `https://api.web4.oasisomniverse.one`. For dev, staging or your own OASIS, always set `[apiUrl]` on each component.
+
 The Angular UI component library for the [OASIS Platform](https://oasisomniverse.one). 126 standalone Angular 17 components covering avatar SSO, karma, NFTs, quests, map, seeds, messaging, OApps, providers and more.
 
 [![npm](https://img.shields.io/npm/v/@oasisomniverse/angular)](https://www.npmjs.com/package/@oasisomniverse/angular)

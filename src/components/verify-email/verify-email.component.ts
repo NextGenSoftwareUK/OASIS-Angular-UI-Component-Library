@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OASISClient } from '@oasisomniverse/web4-api';
 
@@ -33,12 +33,14 @@ import { OASISClient } from '@oasisomniverse/web4-api';
   `]
 })
 export class VerifyEmailComponent {
+  /** The WEB4 server to use. The default is our public live server. */
+  @Input() apiUrl = 'https://api.web4.oasisomniverse.one';
   loading = signal(false); error = signal(''); sent = signal(false);
 
   async resend() {
     this.loading.set(true); this.error.set(''); this.sent.set(false);
     try {
-      const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' });
+      const oasis = new OASISClient({ baseUrl: this.apiUrl });
       await (oasis.auth as any).resendVerificationEmail();
       this.sent.set(true);
     } catch (e: any) {
