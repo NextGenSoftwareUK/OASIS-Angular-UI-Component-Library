@@ -1,4 +1,4 @@
-import { Component, signal, Output, EventEmitter } from '@angular/core';
+import { Component, signal, Output, EventEmitter, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OASISClient } from '@oasisomniverse/web4-api';
@@ -48,6 +48,8 @@ import { OASISClient } from '@oasisomniverse/web4-api';
   `]
 })
 export class ResetPasswordComponent {
+  /** The WEB4 server to use. The default is our public live server. */
+  @Input() apiUrl = 'https://api.web4.oasisomniverse.one';
   @Output() switchTo = new EventEmitter<'login'>();
   password = ''; confirmPassword = '';
   loading = signal(false); error = signal(''); done = signal(false);
@@ -58,7 +60,7 @@ export class ResetPasswordComponent {
     if (this.password.length < 6) { this.error.set('Password must be at least 6 characters.'); return; }
     this.loading.set(true); this.error.set('');
     try {
-      const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' });
+      const oasis = new OASISClient({ baseUrl: this.apiUrl });
       await (oasis.auth as any).resetPassword({ password: this.password });
       this.done.set(true);
     } catch (e: any) {
